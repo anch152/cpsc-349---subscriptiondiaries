@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#4A5759">
+    <title>Subscription Diaries · My Diary</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="ledger.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="#dashboard" class="brand">Subscription Diaries</a>
+      <nav aria-label="Diary sections">
+        <a href="#dashboard" id="dashLink">My Diary</a>
+        <a href="#archive" id="archiveLink">Archive</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="problem" role="alert" hidden></div>
+      <section id="dashboard" hidden>
+        <div class="page">
+          <p class="dateline"></p>
+          <h1>My Diary</h1>
+          <article class="note">
+            <span>Next charge</span>
+            <h2 id="nextName"></h2>
+            <p id="nextDetail"></p>
+          </article>
+          <div class="amount"><span>Monthly average</span><strong id="monthly"></strong></div>
+          <div class="amount"><span>Annual total</span><strong id="annual"></strong></div>
+          <p class="fine">What you're actually paying right now.</p>
+          <a class="button primary" href="#add">+ Add subscription</a>
+        </div>
+        <div class="page">
+          <div class="listhead"><h2>My entries</h2><span id="count"></span></div>
+          <div class="filters">
+            <label>Search<input type="search" id="search" placeholder="Search by service">
+            </label>
+            <label>Status<select id="status">
+                <option value="open">Active</option>
+                <option value="trial">Free trials</option>
+                <option value="canceled">Canceled</option>
+              </select>
+            </label>
+            <label>Billing cycle<select id="frequency">
+                <option value="all">All cycles</option>
+                <option value="monthly">Monthly</option>
+                <option value="annual">Annual</option>
+              </select>
+            </label>
+          </div>
+          <div id="records" class="records"></div>
+        </div>
+      </section>
+      <section id="editor" hidden>
+        <div class="page">
+          <p class="dateline"></p>
+          <div class="subscription-box">
+            <h1>Current subscriptions</h1>
+            <ul id="currentSubscriptions"></ul>
+            <p id="currentEmpty">No current subscriptions. Add an entry to start your list.</p>
+          </div>
+        </div>
+        <div class="page">
+          <h2 id="formHeading">My first entry</h2>
+          <form id="entryForm" class="panel">
+            <div class="fields">
+              <label class="full">Service name<input id="service" required maxlength="80" placeholder="e.g. Spotify">
+              </label>
+              <label>Plan type<select id="kind">
+                  <option value="paid">Paid subscription</option>
+                  <option value="trial">Free trial</option>
+                </select>
+              </label>
+              <label>Billing cycle<select id="cycle">
+                  <option value="monthly">Monthly</option>
+                  <option value="annual">Annual</option>
+                </select>
+              </label>
+              <label>
+                <span id="amountLabel">Charge per cycle (USD)</span>
+                <input type="number" id="cost" min="0.01" max="9999999" required step="0.01" placeholder="9.99">              <label>
+                <span id="dueLabel">Next renewal date</span>
+                <input type="date" id="due" required>
+              </label>
+            </div>
+            <div class="formactions">
+              <button class="primary" type="submit">Save entry</button>
+              <a id="discard" href="#dashboard">Discard changes</a>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section id="archive" hidden>
+        <div class="page">
+          <p class="dateline"></p>
+          <h1>Archive</h1>
+          <article class="note">
+            <span>Charges avoided</span>
+            <h2 id="saved"></h2>
+            <p>Money you saved by canceling before renewal.</p>
+          </article>
+          <a class="back" href="#dashboard">← Back to my diary</a>
+        </div>
+        <div class="page">
+          <div class="listhead"><h2>Canceled plans</h2><span id="archiveCount"></span></div>
+          <div id="log" class="records"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Saved in this browser · USD</footer>
+    <dialog id="confirmDialog">
+      <form method="dialog">
+        <h2 id="dialogHeading"></h2>
+        <p id="dialogBody"></p>
+        <div class="formactions">
+          <button value="back" autofocus>Go back</button>
+          <button id="confirmAction" class="primary" value="confirm">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+    <p id="notice" role="status" aria-live="polite"></p>
+  </body>
+</html>
